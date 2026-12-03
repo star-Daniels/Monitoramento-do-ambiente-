@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "author": "Daniel's",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s2-devkitm-1",
+      "id": "esp",
+      "top": 17.37,
+      "left": 7.51,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -105.3, "left": 13.8, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 243.95,
+      "left": 19.2,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 188.4,
+      "left": -15.4,
+      "attrs": { "color": "cyan" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:SDA", "esp:16", "magenta", [ "v48", "h-57.5" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v48", "h-105.6", "v-9.6" ] ],
+    [ "dht1:VCC", "esp:5V", "red", [ "v28.8", "h-67.2" ] ],
+    [ "led1:A", "r1:1", "red", [ "v0" ] ],
+    [ "r1:2", "esp:18", "red", [ "v0" ] ],
+    [ "esp:GND.2", "led1:C", "black", [ "v105.6", "h-144" ] ]
+  ],
+  "dependencies": {}
+}
